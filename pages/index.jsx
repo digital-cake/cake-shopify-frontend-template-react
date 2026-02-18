@@ -49,7 +49,7 @@ export default function Home() {
       <Layout>
         <Layout.Section>
           <BlockStack gap="300">
-            <Text variant="headingMd">Cake Shopify App Template</Text>
+            <Text variant="headingMd">React Shopify App Template</Text>
             <Card>
               <BlockStack gap="200">
                 <Text variant="bodyMd">
@@ -76,7 +76,6 @@ export default function Home() {
                   <Text variant="bodyMd">{productCount}</Text>
                 )
               }
-
             </InlineStack>
           </Card>
         </Layout.Section>

@@ -1,7 +1,6 @@
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Banner, Layout, Page } from "@shopify/polaris";
 
 export default function ExitIframe() {
     const app = useAppBridge();
@@ -30,20 +29,9 @@ export default function ExitIframe() {
     }, [app, search, setShowWarning]);
 
     return showWarning ? (
-        <Page narrowWidth>
-            <Layout>
-                <Layout.Section>
-                    <div style={{ marginTop: "100px" }}>
-                        <Banner
-                            title="Redirecting outside of Shopify"
-                            status="warning"
-                        >
-                            Apps can only use /exitiframe to reach Shopify or
-                            the app itself.
-                        </Banner>
-                    </div>
-                </Layout.Section>
-            </Layout>
-        </Page>
+        <p>
+            Apps can only use /exitiframe to reach Shopify or
+            the app itself.
+        </p>
     ) : null;
 }

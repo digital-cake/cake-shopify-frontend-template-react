@@ -1,15 +1,4 @@
 import {
-  Card,
-  Page,
-  Layout,
-  Text,
-  BlockStack,
-  Spinner,
-  Link,
-  InlineStack,
-} from "@shopify/polaris";
-
-import {
   useState,
   useEffect
 } from "react";
@@ -45,51 +34,24 @@ export default function Home() {
   }, []);
 
   return (
-    <Page narrowWidth>
-      <Layout>
-        <Layout.Section>
-          <BlockStack gap="300">
-            <Text variant="headingMd">React Shopify App Template</Text>
-            <Card>
-              <BlockStack gap="200">
-                <Text variant="bodyMd">
-                  You're ready to start building your Shopify App!
-                </Text>
-                <Text variant="bodyMd">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Vestibulum pulvinar lacinia egestas. Quisque sagittis condimentum nibh eget dictum.
-                  Pellentesque nec dui odio. Mauris aliquam arcu ut turpis fringilla vehicula.
-                  Nam a eros sit amet ex pretium ultrices consectetur non ipsum.
-                </Text>
-              </BlockStack>
-            </Card>
-          </BlockStack>
-        </Layout.Section>
-        <Layout.Section>
-          <Card>
-            <InlineStack gap="300">
-              <Text variant="headingMd">Products Count:</Text>
-              {
-                isCountLoading ? (
-                  <Spinner size="small" />
-                ) : (
-                  <Text variant="bodyMd">{productCount}</Text>
-                )
-              }
-            </InlineStack>
-          </Card>
-        </Layout.Section>
-        <Layout.Section>
-          <BlockStack inlineAlign="center" gap="400">
-            <Text variant="bodyMd">
-              Need help? Contact us at <Link url="mailto:dev@cake.agency">dev@cake.agency</Link>
-            </Text>
-            <Link url="https://www.cake.agency/" target="_blank">
-              <img src="https://uploads-ssl.webflow.com/626153d62a08cb002a8ce41c/6398acd961aa3e264a4c30c0_Cake%20Full%20Logo%20Black-p-500.png" style={{ maxWidth: 80 }} />
-            </Link>
-          </BlockStack>
-        </Layout.Section>
-      </Layout>
-    </Page>
+    <s-page heading="Shopify App Template" v>
+      <s-stack gap="base">
+        <s-heading fontSize="large-300">Cake Shopify App Frontend Template</s-heading>
+        <s-grid gap="base" gridTemplateColumns="1fr 1fr">
+          <s-section heading="Getting started">
+            <s-text>Hello World</s-text>
+          </s-section>
+          <s-section heading="Products Count">
+            {
+              isCountLoading ? (
+                <s-spinner accessibilityLabel="Loading" size="base"></s-spinner>
+              ) : (
+                <s-text>{productCount}</s-text>
+              )
+            }
+          </s-section>
+        </s-grid>
+      </s-stack>
+    </s-page>
   )
 }

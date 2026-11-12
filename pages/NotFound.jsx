@@ -1,9 +1,7 @@
-import { Page } from "@shopify/polaris";
-
 export default function NotFound() {
     return (
-        <Page title="Not Found">
-            
-        </Page>
+        <s-page heading="Not Found">
+            <p>404 Not found</p>
+        </s-page>
     );
 }
